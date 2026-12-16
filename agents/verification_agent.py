@@ -46,7 +46,7 @@ def _get_gemini():
         import google.generativeai as genai
         api_key = os.environ.get('GEMINI_API_KEY', '')
         if not api_key:
-            from secrets import secrets  # type: ignore
+            from secret_store import secrets  # type: ignore
             api_key = secrets.GEMINI_API_KEY
         genai.configure(api_key=api_key)
         return genai.GenerativeModel('gemini-2.0-flash-exp')

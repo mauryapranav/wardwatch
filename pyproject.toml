@@ -1,0 +1,47 @@
+[project]
+name = "wardwatch"
+version = "0.1.0"
+description = "Evidence-based civic reporting with bounded Google ADK workflows"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.162,<0.163",
+  "uvicorn>=0.42,<1",
+  "pydantic>=2.12,<3",
+  "pydantic-settings>=2.13,<3",
+  "httpx>=0.28,<1",
+  "google-adk==2.13.0",
+  "google-genai>=2.33,<3",
+  "google-cloud-secret-manager>=2.20,<3",
+  "sqlalchemy>=2.0,<3",
+  "psycopg[binary]>=3.2,<4",
+  "alembic>=1.15,<2",
+  "geoalchemy2>=0.17,<1",
+  "PyJWT[crypto]>=2.10,<3",
+  "pillow>=13,<14",
+  "python-multipart>=0.0.27,<1",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3,<10",
+  "pytest-asyncio>=1,<2",
+  "ruff>=0.14,<1",
+  "pip-audit>=2.9,<3",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "api/tests"]
+asyncio_mode = "auto"
+pythonpath = ["."]
+markers = ["integration: requires a real PostgreSQL/PostGIS database"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+extend-exclude = ["api/venv", "portal", "mobile", "functions", "firebase/wardwatch-2c4fd"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

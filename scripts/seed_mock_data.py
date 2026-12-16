@@ -27,9 +27,12 @@ import sys
 import uuid
 from datetime import datetime, timezone, timedelta
 
+from seed_safety import require_demo_emulator
+
+PROJECT_ID = require_demo_emulator()
+
 from google.cloud import firestore
 
-PROJECT_ID = os.environ.get("PROJECT_ID", "wardwatch-2c4fd")
 db = firestore.Client(project=PROJECT_ID)
 
 # ─── Wards ────────────────────────────────────────────────────────────────────

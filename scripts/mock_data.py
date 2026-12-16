@@ -1,11 +1,12 @@
 import os
 import random
 from datetime import datetime, timezone, timedelta
+from seed_safety import require_demo_emulator
+
+project_id = require_demo_emulator()
+
 import firebase_admin
 from firebase_admin import credentials, firestore
-
-# Ensure PROJECT_ID is set or use default for hackathon
-project_id = os.environ.get('PROJECT_ID', 'wardwatch-2c4fd')
 
 # Initialize Firebase Admin SDK
 if not firebase_admin._apps:

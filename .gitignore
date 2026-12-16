@@ -33,13 +33,10 @@ mobile/.dart_tool/
 mobile/.flutter-plugins
 mobile/.flutter-plugins-dependencies
 mobile/.packages
-mobile/pubspec.lock
 
 # Node
 functions/node_modules/
-functions/package-lock.json
 portal/node_modules/
-portal/package-lock.json
 
 # Python
 api/venv/
@@ -47,7 +44,21 @@ api/__pycache__/
 api/.env
 
 # AI and docs
-*.md
 .agents/
 .gemini/
 brain/
+
+# Current tooling. Documentation and dependency locks stay tracked.
+.venv/
+.uv-cache/
+.pytest_cache/
+.ruff_cache/
+**/node_modules/
+web/dist/
+web/coverage/
+web/test-results/
+web/playwright-report/
+.upgrade-log.lock
+UPGRADE_LOG.*.tmp
+.scaffold-preview/
+.local-data/

@@ -35,7 +35,7 @@ async def reverse_geocode(
     """
     # Lazy-load MAPS_API_KEY inside the endpoint (not at module import time)
     try:
-        from secrets import secrets
+        from secret_store import secrets
         maps_api_key = secrets.MAPS_API_KEY
     except Exception:
         import os

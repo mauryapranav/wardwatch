@@ -10,7 +10,7 @@ CRITICAL SECURITY RULES:
 """
 import os
 import logging
-from functools import lru_cache
+from threading import Lock
 from typing import Optional
 
 logger = logging.getLogger(__name__)
@@ -65,54 +65,38 @@ def get_secret(secret_id: str, project_id: Optional[str] = None) -> str:
         ) from None
 
 
-class _Secrets:
+class Secrets:
     """
     Lazy-loaded secrets container.
     Secrets are fetched on first access, not at import time.
     This allows the module to be imported without network access during testing.
     """
-    _cache: dict = {}
-    _loaded: bool = False
+    def __init__(self, loader=None):
+        self._loader = loader or get_secret
+        self._cache = {}
+        self._lock = Lock()
 
-    REQUIRED_SECRETS = [
-        "gemini-api-key",
-        "sendgrid-api-key",
-        "maps-api-key",
-    ]
-
-    def _load_all(self):
-        """Load all required secrets from Secret Manager."""
-        if self._loaded:
-            return
-        missing = []
-        for secret_name in self.REQUIRED_SECRETS:
-            try:
-                self._cache[secret_name] = get_secret(secret_name)
-            except RuntimeError:
-                missing.append(secret_name)
-        if missing:
-            raise RuntimeError(
-                f"Required secrets missing from Secret Manager: {missing}. "
-                "Please create these secrets before starting the API."
-            )
-        self._loaded = True
-        logger.info("All required secrets loaded successfully.")
+    def _get(self, name):
+        with self._lock:
+            if name not in self._cache:
+                value = self._loader(name)
+                if not value:
+                    raise RuntimeError("Required secret is empty")
+                self._cache[name] = value
+            return self._cache[name]
 
     @property
     def GEMINI_API_KEY(self) -> str:
-        self._load_all()
-        return self._cache["gemini-api-key"]
+        return self._get("gemini-api-key")
 
     @property
     def SENDGRID_API_KEY(self) -> str:
-        self._load_all()
-        return self._cache["sendgrid-api-key"]
+        return self._get("sendgrid-api-key")
 
     @property
     def MAPS_API_KEY(self) -> str:
-        self._load_all()
-        return self._cache["maps-api-key"]
+        return self._get("maps-api-key")
 
 
 # Module-level singleton
-secrets = _Secrets()
+secrets = Secrets()

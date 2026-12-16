@@ -1,0 +1,31 @@
+.neighbourhood { overflow: hidden; border: 1px solid #d8ded6; border-radius: 18px; background: #fbfaf6; color: #34463d; box-shadow: 0 12px 34px #31473712; }
+.neighbourhood-map-wrap { position: relative; background: #f1efe5; }
+.neighbourhood-map { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 660; cursor: crosshair; touch-action: manipulation; }
+.street { fill: none; stroke: #fffdf8; stroke-width: 21; stroke-linecap: round; }
+.street-center { fill: none; stroke: #ded9ca; stroke-width: 1.4; stroke-dasharray: 5 8; stroke-linecap: round; pointer-events: none; }
+.buildings path { fill: #e4d8c7; stroke: #cbbca8; stroke-width: 1.4; rx: 5; }
+.map-labels text { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+.place-name { fill: #526b54; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; }
+.road-name { fill: #938b7b; font-size: 10px; font-weight: 700; letter-spacing: 1.3px; }
+.minor-label { fill: #a29b8b; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
+.north-mark text, .scale-mark text { fill: #53665a; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 800; }
+.north-mark path, .scale-mark path { stroke: #53665a; stroke-width: 2; fill: none; }
+.north-mark path:last-child { fill: #53665a; }
+.location-crosshair { pointer-events: none; }
+.location-crosshair circle:first-child { fill: #fcfaf4b8; stroke: #233f70; stroke-width: 2; stroke-dasharray: 3 3; }
+.location-crosshair path { stroke: #233f70; stroke-width: 2; }
+.location-crosshair circle:last-child { fill: #233f70; stroke: #fff; stroke-width: 2; }
+.report-pin { cursor: pointer; outline: none; transition: transform 130ms ease; }
+.report-pin:hover { filter: url(#pin-shadow) brightness(1.09); }
+.report-pin:focus-visible { outline: 3px solid #1d405e; outline-offset: 4px; }
+.map-hint { position: absolute; right: 12px; bottom: 10px; padding: 7px 10px; border: 1px solid #d8ded6; border-radius: 999px; background: #fbfaf6eF; color: #68746a; font-size: 11px; font-weight: 600; pointer-events: none; }
+.map-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; padding: 14px 18px; border-top: 1px solid #e0e4dc; background: #fbfaf6; font-size: 12px; }
+.map-legend > span:not(.legend-heading) { display: inline-flex; align-items: center; gap: 7px; color: #58645b; }
+.legend-heading { margin-right: 2px; color: #899188; font-size: 9px; font-weight: 800; letter-spacing: 1.5px; }
+.legend-dot { width: 9px; height: 9px; border-radius: 50%; background: #7858a3; box-shadow: 0 0 0 2px #7858a31c; }
+.legend-dot.open { background: #d7583d; }.legend-dot.acknowledged { background: #d59a28; }.legend-dot.in-progress { background: #397b91; }.legend-dot.resolved { background: #43856b; }
+.legend-cross { position: relative; width: 13px; height: 13px; border: 1px dashed #233f70; border-radius: 50%; }
+.legend-cross::before, .legend-cross::after { position: absolute; top: 5px; left: 0; width: 11px; height: 1px; background: #233f70; content: ''; }
+.legend-cross::after { transform: rotate(90deg); }
+@media (max-width: 680px) { .map-legend { gap: 10px 14px; padding: 12px; font-size: 11px; }.legend-heading { flex-basis: 100%; }.map-hint { right: 7px; bottom: 7px; font-size: 9px; padding: 5px 7px; } }
+@media (prefers-reduced-motion: reduce) { .report-pin { transition: none; } }

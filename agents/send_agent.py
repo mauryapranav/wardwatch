@@ -75,7 +75,7 @@ def _get_sendgrid_client():
         import sendgrid
         api_key = os.environ.get('SENDGRID_API_KEY', '')
         if not api_key:
-            from secrets import secrets  # type: ignore
+            from secret_store import secrets  # type: ignore
             api_key = secrets.SENDGRID_API_KEY
         return sendgrid.SendGridAPIClient(api_key=api_key)
     except Exception as e:

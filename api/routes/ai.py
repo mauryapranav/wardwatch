@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field, field_validator
 from auth import FirebaseUser, require_phone_verified
 from config import PROJECT_ID
 from rate_limit import check_rate_limit
-from secrets import secrets
+from secret_store import secrets
 
 logger = logging.getLogger(__name__)
 
