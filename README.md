@@ -1,7 +1,12 @@
-# WardWatch
+# WardWatch | Local civic reporting demo
 
-WardWatch is being rebuilt as a personal AI-assisted civic reporting project.
-The previous hackathon implementation is incomplete and is not safe to deploy.
+A resident spots a pothole. Before they submit a photo, WardWatch checks for nearby reports so they can support an existing complaint or create a separate one.
+
+**Try it with two residents.** Submit a report, switch residents and pick a nearby road. Open the suggested report and add support. Move farther away to see how the distance check changes the results. Follow the report through resolution and review the evidence.
+
+FastAPI and PostgreSQL with PostGIS handle location queries, membership and report history. The map is illustrative. Resident accounts and municipal actions are simulated. Reports and photos persist locally across restarts.
+
+This is a local demonstration. The legacy hackathon deployment is incomplete and should remain disabled.
 
 ## Run the recruiter demo on Windows
 
